@@ -24,7 +24,7 @@ def test_sorting(driver, sort_value, get_data, reverse):
     products_sort_page = (
         login_page
         .open()
-        .login("standard_user", "secret_sauce")
+        .login_success("standard_user", "secret_sauce")
         .sort(sort_value)
     )
     actual = get_data(products_sort_page)

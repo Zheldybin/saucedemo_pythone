@@ -17,7 +17,7 @@ def test_add_item_to_cart(driver):
     cart_page = (
         login_page
         .open()
-        .login("standard_user", "secret_sauce")
+        .login_success("standard_user", "secret_sauce")
         .open_product(product_name)
         .add_to_cart()
         .open_cart()
@@ -41,12 +41,12 @@ def test_remove_from_cart(driver):
     cart_page = (
         login_page
         .open()
-        .login("standard_user", "secret_sauce")
+        .login_success("standard_user", "secret_sauce")
         .open_product(product_name)
         .add_to_cart()
         .open_cart()
         .wait_until_opened()
-        .remove_from_cart()
+        .remove_from_cart(product_name)
     )
 
-    assert not cart_page.is_element_present(CartPage.CART_ITEMS)
+    cart_page.is_product_removed(product_name)

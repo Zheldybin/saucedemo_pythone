@@ -12,6 +12,7 @@ class CartPage(BasePage):
     ITEM_PRICE = (By.CSS_SELECTOR, '.inventory_item_price')
     REMOVE_BTN = (By.CSS_SELECTOR, '.cart_button')
     CHECKOUT_BTN = (By.ID, 'checkout')
+    CART_LIST = (By.CSS_SELECTOR, '[data-test="cart-list"]')
 
     def wait_until_opened(self):
         self.wait.until(EC.url_contains("/cart.html"))
@@ -35,14 +36,21 @@ class CartPage(BasePage):
                 return item.find_element(*self.ITEM_PRICE).text
         raise ValueError("Товара нет в корзине")
 
-    @allure.step("Клик по кнопке удаление товара")
-    def remove_from_cart(self):
-        self.driver.find_element(*self.REMOVE_BTN).click()
+    @allure.step("Удаление товара из карзины")
+    def remove_from_cart(self, product_name):
+        items = self.driver.find_elements(*self.CART_LIST)
+        for item in items:
+            name = item.find_element(*self.ITEM_NAME).text
+            if name == product_name:
+                item.find_element(*self.REMOVE_BTN).click()
         return self
 
-    @allure.step("Проверка что товаров в карзине 0")
-    def is_element_present(self, locator):
-        return len(self.driver.find_elements(*locator)) > 0
+    @allure.step("Проверка удалился ли товар")
+    def is_product_removed(self, product_name):
+        for item in self.driver.find_elements(*self.CART_ITEMS):
+            if item.find_element(*self.ITEM_NAME).text == product_name:
+                return False
+        return True
 
     @allure.step("переход на страницу checkout")
     def open_checkout(self):

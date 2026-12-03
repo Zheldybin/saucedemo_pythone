@@ -3,6 +3,7 @@ import pytest
 
 from pages.login_page import LoginPage
 
+
 @pytest.mark.smoke
 @allure.title("Логин в систему")
 @allure.description("Проверка разных вариантов не успешного логина в систему")
@@ -19,6 +20,6 @@ from pages.login_page import LoginPage
 )
 def test_failed_login(driver, login, password, error_text):
     result_login = LoginPage(driver)
-    result_login.open().login(login, password)
+    (result_login.open().login_failure(login, password))
 
-    assert error_text == result_login.get_text(LoginPage.ERROR_MESSAGE)
+    assert error_text == result_login.get_error_message()

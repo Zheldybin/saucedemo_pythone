@@ -17,15 +17,19 @@ class LoginPage(BasePage):
         self.driver.get('https://www.saucedemo.com/')
         return self
 
-    @allure.step("Ввод логина и пароля")
-    def login(self, username, password):
+    def fill_and_submit(self, username, password):
         self.input_text(self.USERNAME, username)
         self.input_text(self.PASSWORD, password)
         self.click(self.LOGIN_BTN)
-        WebDriverWait(self.driver, 10).until(
-            lambda d: "inventory.html" in d.current_url
-                      or d.find_elements(*self.ERROR_MESSAGE)
-        )
-        if "inventory.html" in self.driver.current_url:
-            return ProductsPage(self.driver)
+
+    @allure.step("Успешная авторизация")
+    def login_success(self, username, password):
+        self.fill_and_submit(username, password)
+        return ProductsPage(self.driver)
+
+    def login_failure(self, username, password):
+        self.fill_and_submit(username, password)
         return self
+
+    def get_error_message(self):
+        return self.get_text(self.ERROR_MESSAGE)

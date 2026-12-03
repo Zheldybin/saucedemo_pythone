@@ -26,7 +26,7 @@ def test_order(driver, last_name, first_name, zip_code, finish_page=None):
     cart_page = (
         login_page
         .open()
-        .login("standard_user", "secret_sauce")
+        .login_success("standard_user", "secret_sauce")
         .open_product(product_name)
         .add_to_cart()
         .open_cart()
