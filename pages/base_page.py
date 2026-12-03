@@ -31,3 +31,6 @@ class BasePage:
     def get_text(self, locator):
         element = self.wait.until(EC.visibility_of_element_located(locator))
         return element.text
+
+    def wait_until(self, condition, timeout=10):
+        return WebDriverWait(self.driver, timeout).until(condition)

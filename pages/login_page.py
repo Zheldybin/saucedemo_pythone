@@ -1,6 +1,6 @@
 import allure
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 from pages.base_page import BasePage
 from pages.products_page import ProductsPage
@@ -25,6 +25,7 @@ class LoginPage(BasePage):
     @allure.step("Успешная авторизация")
     def login_success(self, username, password):
         self.fill_and_submit(username, password)
+        self.wait_until(EC.url_contains("inventory.html"))
         return ProductsPage(self.driver)
 
     def login_failure(self, username, password):

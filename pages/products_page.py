@@ -1,6 +1,7 @@
 import allure
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
+from selenium.webdriver.support import expected_conditions as EC
 
 from pages.base_page import BasePage
 from pages.product_page import ProductPage
@@ -21,9 +22,11 @@ class ProductsPage(BasePage):
         products = self.driver.find_elements(*self.PRODUCTS)
         for product in products:
             name = product.find_element(*self.PRODUCT_NAME)
-            if name.text == product_name:
+            if name.text.strip() == product_name.strip():
                 name.click()
+                self.wait_until(EC.url_contains("inventory-item.html"))
                 return ProductPage(self.driver)
+        raise AssertionError(f"Товар '{product_name}' не найден на странице")
 
     @allure.step("Сортировка товаров в каталоге")
     def sort(self, sort_value):

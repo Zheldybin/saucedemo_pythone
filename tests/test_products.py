@@ -1,6 +1,6 @@
 import allure
 import pytest
-
+from config.settings import SAUCE_USERNAME, SAUCE_PASSWORD
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
 
@@ -24,7 +24,7 @@ def test_sorting(driver, sort_value, get_data, reverse):
     products_sort_page = (
         login_page
         .open()
-        .login_success("standard_user", "secret_sauce")
+        .login_success(SAUCE_USERNAME, SAUCE_PASSWORD)
         .sort(sort_value)
     )
     actual = get_data(products_sort_page)

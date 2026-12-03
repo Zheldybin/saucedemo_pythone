@@ -1,8 +1,8 @@
 import allure
 import pytest
-
-from pages.cart_page import CartPage
+from config.settings import SAUCE_USERNAME, SAUCE_PASSWORD
 from pages.login_page import LoginPage
+
 
 @pytest.mark.regression
 @allure.title("Успешное добавление товара в карзину")
@@ -17,7 +17,7 @@ def test_add_item_to_cart(driver):
     cart_page = (
         login_page
         .open()
-        .login_success("standard_user", "secret_sauce")
+        .login_success(SAUCE_USERNAME, SAUCE_PASSWORD)
         .open_product(product_name)
         .add_to_cart()
         .open_cart()
@@ -29,8 +29,9 @@ def test_add_item_to_cart(driver):
     assert product_name in products
     assert cart_page.get_price(product_name) == price
 
+
 @pytest.mark.regression
-@allure.title("Успешное удаление товара из карзины")
+@allure.title("Успешное удаление товара из карзину")
 @allure.description("Добавление товара в карзину и удаление из нее")
 @allure.severity(allure.severity_level.NORMAL)
 @allure.tag("UI", "Regression")
@@ -41,7 +42,7 @@ def test_remove_from_cart(driver):
     cart_page = (
         login_page
         .open()
-        .login_success("standard_user", "secret_sauce")
+        .login_success(SAUCE_USERNAME, SAUCE_PASSWORD)
         .open_product(product_name)
         .add_to_cart()
         .open_cart()
@@ -49,4 +50,4 @@ def test_remove_from_cart(driver):
         .remove_from_cart(product_name)
     )
 
-    cart_page.is_product_removed(product_name)
+    assert cart_page.is_product_removed(product_name)

@@ -1,6 +1,6 @@
 import allure
 import pytest
-
+from config.settings import SAUCE_USERNAME, SAUCE_PASSWORD
 from pages.login_page import LoginPage
 
 @pytest.mark.regression
@@ -26,7 +26,7 @@ def test_order(driver, last_name, first_name, zip_code, finish_page=None):
     cart_page = (
         login_page
         .open()
-        .login_success("standard_user", "secret_sauce")
+        .login_success(SAUCE_USERNAME, SAUCE_PASSWORD)
         .open_product(product_name)
         .add_to_cart()
         .open_cart()
